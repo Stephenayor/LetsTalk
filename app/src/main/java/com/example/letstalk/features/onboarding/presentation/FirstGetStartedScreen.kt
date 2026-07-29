@@ -1,6 +1,7 @@
 package com.example.letstalk.features.onboarding.presentation
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +30,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.example.letstalk.R
 
 @Composable
 fun FirstGetStartedScreen(
@@ -58,21 +62,30 @@ fun FirstGetStartedScreen(
                 .padding(horizontal = 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(Modifier.height(72.dp))
+            Spacer(Modifier.height(102.dp))
 
-            OnboardingPeopleIllustration(
+//            OnboardingPeopleIllustration(
+//                modifier = Modifier
+//                    .fillMaxWidth()
+//                    .height(170.dp),
+//                isDark = isDark
+//            )
+
+            Image(
+                painter = painterResource(id = R.drawable.group_chatting),
+                contentDescription = "Group chatting illustration",
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(170.dp),
-                isDark = isDark
+                    .height(200.dp),
+                contentScale = ContentScale.Fit
             )
 
-            Spacer(Modifier.height(48.dp))
+            Spacer(Modifier.height(68.dp))
 
             Text(
                 text = "Group Chatting",
                 color = titleColor,
-                fontSize = 18.sp,
+                fontSize = 25.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
             )
@@ -82,8 +95,8 @@ fun FirstGetStartedScreen(
             Text(
                 text = "Connect with multiple members in\ngroup chats.",
                 color = bodyColor,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Medium,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
                 lineHeight = 18.sp
             )

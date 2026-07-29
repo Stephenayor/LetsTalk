@@ -8,15 +8,21 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.example.letstalk.features.onboarding.presentation.FirstGetStartedScreen
+import com.example.letstalk.features.onboarding.presentation.FourthGetStartedScreen
 import com.example.letstalk.features.onboarding.presentation.LetsTalkIntroScreen
 import com.example.letstalk.features.onboarding.presentation.OnboardingLoadingScreen
+import com.example.letstalk.features.onboarding.presentation.SecondGetStartedScreen
+import com.example.letstalk.features.onboarding.presentation.ThirdGetStartedScreen
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
 sealed class OnboardingRoute {
     object Loading : OnboardingRoute()
     object Intro: OnboardingRoute()
-    object Pages : OnboardingRoute()  // Your actual onboarding pages later
+    object FirstGetStarted : OnboardingRoute()
+    object SecondGetStarted : OnboardingRoute()
+    object ThirdGetStarted : OnboardingRoute()
+    object FourthGetStarted : OnboardingRoute()
 }
 
 @Composable
@@ -28,14 +34,14 @@ fun OnboardingScreen(
 
     // Auto-navigate from loading to pages after animation completes
     LaunchedEffect(Unit) {
-        delay(4600.milliseconds)
+        delay(3600.milliseconds)
         currentRoute = OnboardingRoute.Intro
     }
 
     LaunchedEffect(currentRoute) {
         if (currentRoute is OnboardingRoute.Intro) {
             delay(2500.milliseconds)
-            currentRoute = OnboardingRoute.Pages
+            currentRoute = OnboardingRoute.FirstGetStarted
         }
     }
 
@@ -47,16 +53,59 @@ fun OnboardingScreen(
             LetsTalkIntroScreen(
                 modifier = modifier,
                 onGetStarted = {
-                    currentRoute = OnboardingRoute.Pages
+                    currentRoute = OnboardingRoute.FirstGetStarted
                 }
             )
         }
-        is OnboardingRoute.Pages -> {
+        is OnboardingRoute.FirstGetStarted -> {
             FirstGetStartedScreen(
                 modifier = modifier,
-                onGetStarted = onOnboardingComplete,
+                onGetStarted = {
+                    currentRoute = OnboardingRoute.SecondGetStarted
+                },
                 onSkip = onOnboardingComplete,
-                onNext = onOnboardingComplete
+                onNext = {
+                    currentRoute = OnboardingRoute.SecondGetStarted
+                }
+            )
+        }
+
+        is OnboardingRoute.SecondGetStarted -> {
+            SecondGetStartedScreen(
+                modifier = modifier,
+                onGetStarted = {
+                    currentRoute = OnboardingRoute.ThirdGetStarted
+                },
+                onSkip = onOnboardingComplete,
+                onNext = {
+                    currentRoute = OnboardingRoute.ThirdGetStarted
+                }
+            )
+        }
+
+        is OnboardingRoute.ThirdGetStarted -> {
+            ThirdGetStartedScreen(
+                modifier = modifier,
+                onGetStarted = {
+                    currentRoute = OnboardingRoute.FourthGetStarted
+                },
+                onSkip = onOnboardingComplete,
+                onNext = {
+                    currentRoute = OnboardingRoute.FourthGetStarted
+                }
+            )
+        }
+
+        is OnboardingRoute.FourthGetStarted -> {
+            FourthGetStartedScreen(
+                modifier = modifier,
+                onGetStarted = {
+                    currentRoute = OnboardingRoute.Intro
+                },
+                onSkip = onOnboardingComplete,
+                onNext = {
+                    currentRoute = OnboardingRoute.Intro
+                }
             )
         }
     }
