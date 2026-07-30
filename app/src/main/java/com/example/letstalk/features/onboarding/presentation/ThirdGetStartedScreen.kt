@@ -131,7 +131,7 @@ fun ThirdGetStartedScreen(
             Text(
                 text = "Ensure privacy with encrypted messages.",
                 color = bodyColor,
-                fontSize = 13.sp,
+                fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
                 lineHeight = 18.sp

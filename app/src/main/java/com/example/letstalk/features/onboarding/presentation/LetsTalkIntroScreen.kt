@@ -105,7 +105,7 @@ fun LetsTalkIntroScreen(
                         text = "Stay Connected",
                         color = textColor,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 13.sp
+                        fontSize = 20.sp
                     )
 
                     Spacer(Modifier.height(8.dp))
@@ -114,7 +114,7 @@ fun LetsTalkIntroScreen(
                         text = "Stay Chatting",
                         color = textColor,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 13.sp
+                        fontSize = 20.sp
                     )
                 }
             }

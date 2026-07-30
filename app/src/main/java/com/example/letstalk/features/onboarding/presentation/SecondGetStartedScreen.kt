@@ -107,13 +107,6 @@ fun SecondGetStartedScreen(
         ) {
             Spacer(Modifier.height(152.dp))
 
-//            OnboardingPeopleIllustration(
-//                modifier = Modifier
-//                    .fillMaxWidth()
-//                    .height(170.dp),
-//                isDark = isDark
-//            )
-
             Image(
                 painter = painterResource(id = R.drawable.video_call),
                 contentDescription = "Video and Voice Calls",
@@ -138,7 +131,7 @@ fun SecondGetStartedScreen(
             Text(
                 text = "Instantly connect via video and voice calls.",
                 color = bodyColor,
-                fontSize = 13.sp,
+                fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
                 lineHeight = 18.sp

@@ -56,6 +56,47 @@ fun FirstGetStartedScreen(
             .fillMaxSize()
             .background(backgroundColor)
     ) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .height(270.dp)
+        ) {
+            val wavePath = Path().apply {
+                moveTo(0f, size.height * 0.25f)
+                cubicTo(
+                    size.width * 0.25f,
+                    size.height * 0.48f,
+                    size.width * 0.65f,
+                    size.height * 0.48f,
+                    size.width,
+                    size.height * 0.25f
+                )
+                lineTo(size.width, size.height)
+                lineTo(0f, size.height)
+                close()
+            }
+
+            drawPath(wavePath, waveColor)
+
+            val bottomPath = Path().apply {
+                moveTo(0f, size.height * 0.46f)
+                cubicTo(
+                    size.width * 0.25f,
+                    size.height * 0.68f,
+                    size.width * 0.65f,
+                    size.height * 0.68f,
+                    size.width,
+                    size.height * 0.46f
+                )
+                lineTo(size.width, size.height)
+                lineTo(0f, size.height)
+                close()
+            }
+
+            drawPath(bottomPath, bottomColor)
+        }
+
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -102,47 +143,6 @@ fun FirstGetStartedScreen(
             )
 
             Spacer(Modifier.weight(1f))
-        }
-
-        Canvas(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .height(270.dp)
-        ) {
-            val wavePath = Path().apply {
-                moveTo(0f, size.height * 0.25f)
-                cubicTo(
-                    size.width * 0.25f,
-                    size.height * 0.48f,
-                    size.width * 0.65f,
-                    size.height * 0.48f,
-                    size.width,
-                    size.height * 0.25f
-                )
-                lineTo(size.width, size.height)
-                lineTo(0f, size.height)
-                close()
-            }
-
-            drawPath(wavePath, waveColor)
-
-            val bottomPath = Path().apply {
-                moveTo(0f, size.height * 0.46f)
-                cubicTo(
-                    size.width * 0.25f,
-                    size.height * 0.68f,
-                    size.width * 0.65f,
-                    size.height * 0.68f,
-                    size.width,
-                    size.height * 0.46f
-                )
-                lineTo(size.width, size.height)
-                lineTo(0f, size.height)
-                close()
-            }
-
-            drawPath(bottomPath, bottomColor)
         }
 
         Column(
