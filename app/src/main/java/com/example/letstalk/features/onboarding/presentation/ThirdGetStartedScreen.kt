@@ -188,7 +188,7 @@ fun ThirdGetStartedScreen(
                                 .size(7.dp)
                                 .clip(CircleShape)
                                 .background(
-                                    if (index == 0) primaryBlue else primaryBlue.copy(alpha = 0.35f)
+                                    if (index == 2) primaryBlue else primaryBlue.copy(alpha = 0.35f)
                                 )
                         )
                     }

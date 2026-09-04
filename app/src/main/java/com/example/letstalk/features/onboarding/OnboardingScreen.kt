@@ -13,6 +13,7 @@ import com.example.letstalk.features.onboarding.presentation.LetsTalkIntroScreen
 import com.example.letstalk.features.onboarding.presentation.OnboardingLoadingScreen
 import com.example.letstalk.features.onboarding.presentation.SecondGetStartedScreen
 import com.example.letstalk.features.onboarding.presentation.ThirdGetStartedScreen
+import com.example.letstalk.features.onboarding.presentation.signup.SignUpScreen
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -23,6 +24,7 @@ sealed class OnboardingRoute {
     object SecondGetStarted : OnboardingRoute()
     object ThirdGetStarted : OnboardingRoute()
     object FourthGetStarted : OnboardingRoute()
+    object SignUp            : OnboardingRoute()
 }
 
 @Composable
@@ -61,7 +63,7 @@ fun OnboardingScreen(
             FirstGetStartedScreen(
                 modifier = modifier,
                 onGetStarted = {
-                    currentRoute = OnboardingRoute.SecondGetStarted
+                    currentRoute = OnboardingRoute.SignUp
                 },
                 onSkip = onOnboardingComplete,
                 onNext = {
@@ -74,7 +76,7 @@ fun OnboardingScreen(
             SecondGetStartedScreen(
                 modifier = modifier,
                 onGetStarted = {
-                    currentRoute = OnboardingRoute.ThirdGetStarted
+                    currentRoute = OnboardingRoute.SignUp
                 },
                 onSkip = onOnboardingComplete,
                 onNext = {
@@ -106,6 +108,14 @@ fun OnboardingScreen(
                 onNext = {
                     currentRoute = OnboardingRoute.Intro
                 }
+            )
+        }
+
+        is OnboardingRoute.SignUp -> {
+            SignUpScreen(
+                modifier = modifier,
+                onLoginClick = onOnboardingComplete,
+                onSignUpComplete = onOnboardingComplete
             )
         }
     }

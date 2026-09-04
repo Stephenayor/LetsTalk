@@ -105,12 +105,12 @@ fun FirstGetStartedScreen(
         ) {
             Spacer(Modifier.height(102.dp))
 
-//            OnboardingPeopleIllustration(
-//                modifier = Modifier
-//                    .fillMaxWidth()
-//                    .height(170.dp),
-//                isDark = isDark
-//            )
+            OnboardingPeopleIllustration(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(170.dp),
+                isDark = isDark
+            )
 
             Image(
                 painter = painterResource(id = R.drawable.group_chatting),
